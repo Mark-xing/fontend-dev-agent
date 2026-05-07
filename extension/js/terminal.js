@@ -14,11 +14,11 @@
         $panel.innerHTML = `
           <div class="terminal-container">
             <div class="terminal-header">
-              <span class="terminal-title">Terminal Output</span>
-              <button class="btn-icon-sm" id="btn-clear-terminal" title="Clear">🗑</button>
+              <span class="terminal-title">终端输出</span>
+              <button class="btn-icon-sm" id="btn-clear-terminal" title="清空">🗑</button>
             </div>
             <div class="terminal-output" id="terminal-output">
-              <div class="terminal-line system">Waiting for AI tool executions...</div>
+              <div class="terminal-line system">等待 AI 工具执行...</div>
             </div>
           </div>
         `;

@@ -11,16 +11,16 @@
   let visible = false;
 
   const COMMANDS = [
-    { name: 'clear', icon: '🗑', desc: 'Clear chat history', action: () => { FDA.chat.clear(); } },
-    { name: 'export', icon: '📤', desc: 'Export chat as Markdown', action: () => { FDA.chat.exportChat(); } },
-    { name: 'capture', icon: '📸', desc: 'Screenshot current page', action: () => { FDA.emit('cmd:capture'); } },
-    { name: 'help', icon: '❓', desc: 'Show available commands', action: () => {
-      FDA.chat.addMessage('system', 'Available commands:\n' + COMMANDS.map(c => `/${c.name} — ${c.desc}`).join('\n'));
+    { name: 'clear', icon: '🗑', desc: '清空对话记录', action: () => { FDA.chat.clear(); } },
+    { name: 'export', icon: '📤', desc: '导出对话为 Markdown', action: () => { FDA.chat.exportChat(); } },
+    { name: 'capture', icon: '📸', desc: '截取当前页面', action: () => { FDA.emit('cmd:capture'); } },
+    { name: 'help', icon: '❓', desc: '显示可用命令', action: () => {
+      FDA.chat.addMessage('system', '可用命令：\n' + COMMANDS.map(c => `/${c.name} — ${c.desc}`).join('\n'));
     }},
-    { name: 'pick', icon: '🎯', desc: 'Pick a page element', action: () => { FDA.emit('cmd:pick'); } },
-    { name: 'files', icon: '📁', desc: 'Show file browser', action: () => { FDA.emit('tab:switch', 'files'); } },
-    { name: 'git', icon: '🔀', desc: 'Show git status', action: () => { FDA.emit('cmd:git'); } },
-    { name: 'figma', icon: '🎨', desc: 'Parse Figma URL', action: null }, // Handled by input
+    { name: 'pick', icon: '🎯', desc: '选取页面元素', action: () => { FDA.emit('cmd:pick'); } },
+    { name: 'files', icon: '📁', desc: '打开文件浏览器', action: () => { FDA.emit('tab:switch', 'files'); } },
+    { name: 'git', icon: '🔀', desc: '查看 Git 状态', action: () => { FDA.emit('cmd:git'); } },
+    { name: 'figma', icon: '🎨', desc: '解析 Figma 链接', action: null },
   ];
 
   function createPalette() {

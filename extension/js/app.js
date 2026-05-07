@@ -33,7 +33,7 @@
   function updateStatus(connected) {
     if (!$status) return;
     $status.className = `status ${connected ? 'connected' : 'disconnected'}`;
-    $status.querySelector('span').textContent = connected ? 'Connected' : 'Offline';
+    $status.querySelector('span').textContent = connected ? '已连接' : '离线';
   }
 
   // ============= Input Handling =============
@@ -75,7 +75,7 @@
       FDA.figma.handleUrl(val);
     } else if (val.startsWith('/')) {
       // Command not in palette (e.g. /figma <url>)
-      FDA.chat.addMessage('system', `Unknown command: ${val}`);
+      FDA.chat.addMessage('system', `未知命令: ${val}`);
     } else {
       FDA.chat.addMessage('user', val);
       FDA.ws.send({ type: 'command', content: val });
@@ -174,7 +174,7 @@
     // Wire events
     FDA.on('ws:connected', () => {
       updateStatus(true);
-      FDA.chat.addMessage('system', '✅ Backend connected');
+      FDA.chat.addMessage('system', '✅ 后端已连接');
     });
     FDA.on('ws:disconnected', () => updateStatus(false));
     FDA.on('ws:message', handleMessage);
@@ -203,7 +203,7 @@
     FDA.ws.connect();
 
     // Welcome message
-    FDA.chat.addMessage('system', '🚀 Frontend Dev Agent v2.0\n\nType a prompt, paste a Figma link, or use /help for commands.');
+    FDA.chat.addMessage('system', '🚀 前端开发助手 v2.0\n\n输入 prompt 与 AI 对话，粘贴 Figma 链接进入编排模式，或输入 /help 查看命令。');
   }
 
   // Start

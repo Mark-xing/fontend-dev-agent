@@ -42,13 +42,13 @@
       if (pre.querySelector('.btn-copy-code')) return;
       const btn = document.createElement('button');
       btn.className = 'btn-copy-code';
-      btn.textContent = 'Copy';
+      btn.textContent = '复制';
       btn.onclick = async () => {
         const code = pre.querySelector('code')?.textContent || pre.textContent;
         await FDA.copyToClipboard(code);
-        btn.textContent = 'Copied!';
+        btn.textContent = '已复制!';
         btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
       };
       pre.style.position = 'relative';
       pre.appendChild(btn);
@@ -60,21 +60,21 @@
     const actions = document.createElement('div');
     actions.className = 'message-actions';
     actions.innerHTML = `
-      <button class="btn-action btn-copy-msg" title="Copy message">
+      <button class="btn-action btn-copy-msg" title="复制消息">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span>Copy</span>
+        <span>复制</span>
       </button>
-      <button class="btn-action btn-retry" title="Retry">
+      <button class="btn-action btn-retry" title="重试">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        <span>Retry</span>
+        <span>重试</span>
       </button>
     `;
 
     actions.querySelector('.btn-copy-msg').onclick = async () => {
       await FDA.copyToClipboard(rawContent);
       const span = actions.querySelector('.btn-copy-msg span');
-      span.textContent = 'Copied!';
-      setTimeout(() => { span.textContent = 'Copy'; }, 2000);
+      span.textContent = '已复制!';
+      setTimeout(() => { span.textContent = '复制'; }, 2000);
     };
 
     actions.querySelector('.btn-retry').onclick = () => {
@@ -100,7 +100,7 @@
 
     addMessage: function(type, content) {
       if (!$messages || !content) return;
-      const labels = { user: 'You', ai: 'Agent', system: 'System', error: 'Error' };
+      const labels = { user: '你', ai: '助手', system: '系统', error: '错误' };
       const icons = { user: '👤', ai: '🤖', system: 'ℹ️', error: '⚠️' };
       const time = FDA.getTime();
 
@@ -149,7 +149,7 @@
       streamEl.innerHTML = `
         <div class="message-header">
           <div class="message-icon ai">🤖</div>
-          <span class="message-label">Agent</span>
+          <span class="message-label">助手</span>
           <span class="message-time">${time}</span>
         </div>
         <div class="message-content streaming"></div>

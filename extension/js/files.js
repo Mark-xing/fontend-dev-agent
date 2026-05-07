@@ -11,20 +11,20 @@
         panel.innerHTML = `
           <div class="placeholder-panel">
             <div class="placeholder-icon">📁</div>
-            <h3>Project Files</h3>
-            <p>Browse your project structure, view files, and track git changes.</p>
+            <h3>项目文件</h3>
+            <p>浏览项目结构、查看文件、追踪 Git 变更。</p>
             <div class="placeholder-features">
               <div class="placeholder-feature">
-                <span>🌳</span> File Tree
+                <span>🌳</span> 文件树
               </div>
               <div class="placeholder-feature">
-                <span>🔀</span> Git Status
+                <span>🔀</span> Git 状态
               </div>
               <div class="placeholder-feature">
-                <span>📝</span> File Preview
+                <span>📝</span> 文件预览
               </div>
             </div>
-            <p class="placeholder-hint">Use <code>/files</code> or <code>/git</code> commands</p>
+            <p class="placeholder-hint">使用 <code>/files</code> 或 <code>/git</code> 命令</p>
           </div>
         `;
       }

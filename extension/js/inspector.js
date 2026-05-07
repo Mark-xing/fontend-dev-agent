@@ -11,17 +11,17 @@
         panel.innerHTML = `
           <div class="placeholder-panel">
             <div class="placeholder-icon">🔍</div>
-            <h3>Element Inspector</h3>
-            <p>Click the <strong>Pick</strong> button in the header or use <code>/pick</code> to select a page element.</p>
+            <h3>元素检查器</h3>
+            <p>点击顶部 <strong>选取</strong> 按钮或输入 <code>/pick</code> 选择页面元素。</p>
             <div class="placeholder-features">
               <div class="placeholder-feature">
-                <span>🎯</span> CSS Selector
+                <span>🎯</span> CSS 选择器
               </div>
               <div class="placeholder-feature">
-                <span>📐</span> Box Model
+                <span>📐</span> 盒模型
               </div>
               <div class="placeholder-feature">
-                <span>🎨</span> Live CSS Edit
+                <span>🎨</span> 实时 CSS 编辑
               </div>
             </div>
           </div>
@@ -30,8 +30,7 @@
     },
 
     startPicker: function() {
-      // Will be implemented in next sprint
-      FDA.chat.addMessage('system', '🎯 Element picker coming soon! This feature will let you click page elements to inspect their styles.');
+      FDA.chat.addMessage('system', '🎯 元素选取功能即将上线！该功能可让你点选页面元素查看样式信息。');
     }
   };
 

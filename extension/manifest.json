@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Frontend Dev Agent",
+  "name": "前端开发助手",
   "version": "2.0.0",
-  "description": "AI-powered frontend development agent with Figma integration, code highlighting, and project management",
+  "description": "AI 驱动的前端开发助手，支持 Figma 可视化编排、代码高亮、项目管理",
   "permissions": [
     "activeTab",
     "sidePanel",
