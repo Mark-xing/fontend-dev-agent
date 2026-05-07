@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Frontend Dev Agent",
-  "version": "1.0.0",
-  "description": "浏览器端 AI 开发 Agent - 支持 Figma 可视化编排 + CLI 代码生成",
+  "version": "2.0.0",
+  "description": "AI-powered frontend development agent with Figma integration, code highlighting, and project management",
   "permissions": [
     "activeTab",
     "sidePanel",
     "scripting",
     "storage",
-    "tabs"
+    "tabs",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "https://api.figma.com/*",

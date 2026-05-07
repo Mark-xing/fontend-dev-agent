@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Frontend Dev Agent</title>
+  <link rel="stylesheet" href="lib/hljs-github-dark.css">
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
     <header class="header">
       <div class="header-left">
         <div class="logo">F</div>
-        <span class="title">Frontend Dev Agent</span>
+        <span class="title">FDA</span>
       </div>
       <div class="header-right">
         <button id="btn-capture" class="btn-icon" title="截取当前页面">
@@ -20,25 +21,59 @@
         </button>
         <div id="status" class="status disconnected">
           <div class="status-dot"></div>
-          <span>离线</span>
+          <span>Offline</span>
         </div>
       </div>
     </header>
 
-    <!-- Messages -->
-    <div id="messages" class="messages"></div>
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="chat" title="Chat">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+      <button class="tab-btn" data-tab="inspector" title="Inspector">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Inspector</span>
+      </button>
+      <button class="tab-btn" data-tab="files" title="Files">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>Files</span>
+      </button>
+      <button class="tab-btn" data-tab="terminal" title="Terminal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>Terminal</span>
+      </button>
+    </nav>
 
-    <!-- Screenshot + Sections Panel (hidden by default) -->
-    <div id="sections-panel" class="sections-panel hidden">
-      <div class="sections-header">
-        <span>📐 页面版块</span>
-        <button id="btn-close-sections" class="btn-icon-sm">✕</button>
+    <!-- Tab Panels -->
+    <div class="tab-panels">
+      <!-- Chat Panel -->
+      <div class="tab-panel active" id="panel-chat">
+        <div id="messages" class="messages"></div>
+
+        <!-- Screenshot + Sections Panel (hidden by default) -->
+        <div id="sections-panel" class="sections-panel hidden">
+          <div class="sections-header">
+            <span>📐 页面版块</span>
+            <button id="btn-close-sections" class="btn-icon-sm">✕</button>
+          </div>
+          <div id="screenshot-preview" class="screenshot-preview"></div>
+          <div id="sections-list" class="sections-list"></div>
+        </div>
       </div>
-      <div id="screenshot-preview" class="screenshot-preview"></div>
-      <div id="sections-list" class="sections-list"></div>
+
+      <!-- Inspector Panel -->
+      <div class="tab-panel" id="panel-inspector"></div>
+
+      <!-- Files Panel -->
+      <div class="tab-panel" id="panel-files"></div>
+
+      <!-- Terminal Panel -->
+      <div class="tab-panel" id="panel-terminal"></div>
     </div>
 
-    <!-- Figma Overlay -->
+    <!-- Figma Overlay (above everything) -->
     <div id="figma-overlay" class="figma-overlay hidden">
       <div class="overlay-header">
         <div class="overlay-title">
@@ -57,12 +92,10 @@
         </div>
       </div>
       <div class="overlay-content">
-        <!-- Drop zones (left) -->
         <div class="overlay-left">
           <div class="panel-label">📍 页面版块 · 放置目标</div>
           <div id="drop-zones" class="drop-zones"></div>
         </div>
-        <!-- Figma frames (right) -->
         <div class="overlay-right">
           <div class="panel-label">🎨 Figma 版块 · 可拖拽</div>
           <div id="figma-frames" class="figma-frames"></div>
@@ -76,12 +109,12 @@
       <button id="btn-save-token" class="btn-sm">保存</button>
     </div>
 
-    <!-- Input -->
+    <!-- Input Area (always visible) -->
     <div class="input-area">
       <div id="input-mode" class="input-mode">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
       </div>
-      <textarea id="prompt-input" placeholder="输入 prompt 或粘贴 Figma 链接..." rows="1"></textarea>
+      <textarea id="prompt-input" placeholder="Type a message or / for commands..." rows="1"></textarea>
       <button id="btn-send" class="btn-send" disabled>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
       </button>
@@ -89,6 +122,18 @@
     </div>
   </div>
 
-  <script src="sidepanel.js"></script>
+  <!-- Libraries -->
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/highlight.min.js"></script>
+  <!-- Modules (load order matters) -->
+  <script src="js/utils.js"></script>
+  <script src="js/ws.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/figma.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
