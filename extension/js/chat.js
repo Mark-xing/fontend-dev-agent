@@ -21,6 +21,7 @@
   }
 
   function renderMarkdown(text) {
+    if (!text) return '';
     if (typeof marked !== 'undefined') {
       try { return marked.parse(text); } catch {}
     }
@@ -98,7 +99,7 @@
     },
 
     addMessage: function(type, content) {
-      if (!$messages) return;
+      if (!$messages || !content) return;
       const labels = { user: 'You', ai: 'Agent', system: 'System', error: 'Error' };
       const icons = { user: '👤', ai: '🤖', system: 'ℹ️', error: '⚠️' };
       const time = FDA.getTime();
@@ -158,6 +159,7 @@
     },
 
     appendDelta: function(text) {
+      if (!text) return;
       if (!streamEl) FDA.chat.startStream();
       streamContent += text;
 
@@ -200,7 +202,7 @@
     },
 
     typewriter: function(fullText) {
-      if (!fullText) return;
+      if (!fullText || !$messages) return;
       FDA.chat.startStream();
       const targetEl = streamEl;
       const contentEl = targetEl.querySelector('.message-content');

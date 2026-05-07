@@ -108,6 +108,7 @@
 
   // ============= WebSocket Message Router =============
   function handleMessage(data) {
+    if (!data || !data.type) return;
     switch (data.type) {
       case 'figma:parsed':
         FDA.figma.onParsed(data.data);
