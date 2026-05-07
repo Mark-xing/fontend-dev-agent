@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Dev Agent</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">F</div>
+        <span class="title">Frontend Dev Agent</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-capture" class="btn-icon" title="截取当前页面">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        </button>
+        <div id="status" class="status disconnected">
+          <div class="status-dot"></div>
+          <span>离线</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div id="messages" class="messages"></div>
+
+    <!-- Screenshot + Sections Panel (hidden by default) -->
+    <div id="sections-panel" class="sections-panel hidden">
+      <div class="sections-header">
+        <span>📐 页面版块</span>
+        <button id="btn-close-sections" class="btn-icon-sm">✕</button>
+      </div>
+      <div id="screenshot-preview" class="screenshot-preview"></div>
+      <div id="sections-list" class="sections-list"></div>
+    </div>
+
+    <!-- Figma Overlay -->
+    <div id="figma-overlay" class="figma-overlay hidden">
+      <div class="overlay-header">
+        <div class="overlay-title">
+          <span class="overlay-icon">🎨</span>
+          <div>
+            <h3>可视化编排</h3>
+            <p id="figma-subtitle">拖拽 Figma 版块到页面目标位置</p>
+          </div>
+        </div>
+        <div class="overlay-actions">
+          <button id="btn-generate" class="btn-primary hidden">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L15 8 L22 9 L17 14 L18 21 L12 18 L6 21 L7 14 L2 9 L9 8 Z"/></svg>
+            <span>生成代码</span>
+          </button>
+          <button id="btn-close-overlay" class="btn-icon-sm">✕</button>
+        </div>
+      </div>
+      <div class="overlay-content">
+        <!-- Drop zones (left) -->
+        <div class="overlay-left">
+          <div class="panel-label">📍 页面版块 · 放置目标</div>
+          <div id="drop-zones" class="drop-zones"></div>
+        </div>
+        <!-- Figma frames (right) -->
+        <div class="overlay-right">
+          <div class="panel-label">🎨 Figma 版块 · 可拖拽</div>
+          <div id="figma-frames" class="figma-frames"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings (Figma token) -->
+    <div id="settings-bar" class="settings-bar hidden">
+      <input id="input-token" type="password" placeholder="Figma Personal Access Token" class="input-token">
+      <button id="btn-save-token" class="btn-sm">保存</button>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div id="input-mode" class="input-mode">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </div>
+      <textarea id="prompt-input" placeholder="输入 prompt 或粘贴 Figma 链接..." rows="1"></textarea>
+      <button id="btn-send" class="btn-send" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9z"/></svg>
+      </button>
+      <button id="btn-settings" class="btn-icon-sm" title="设置">⚙️</button>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
